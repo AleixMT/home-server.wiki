@@ -5,6 +5,7 @@
 * [Access Tier][Access tier]
   - [Dynamic DNS][Dynamic DNS]
   - [Static IP][Static IP]
+  - [Port Forwarding][Port Forwarding]
 * [Infrastructure Tier][Infrastructure Tier]
 * [Service Tier][Service Tier]
 
@@ -15,6 +16,7 @@
 [Access Tier]: https://github.com/AleixMT/home-server/wiki/Access-Tier
 [Dynamic DNS]: https://github.com/AleixMT/home-server/wiki/Dynamic-DNS
 [Static IP]: https://github.com/AleixMT/home-server/wiki/Static-IP
+[Port Forwarding]: https://github.com/AleixMT/home-server/wiki/Port-Forwarding
 
 
 [Infrastructure Tier]: https://github.com/AleixMT/home-server/wiki/Infrastructure-Tier
