@@ -4,6 +4,7 @@
 * [Materials][Materials]
 * [Access Tier][Access tier]
   - [Dynamic DNS][Dynamic DNS]
+  - [Static IP][Static IP]
 * [Infrastructure Tier][Infrastructure Tier]
 * [Service Tier][Service Tier]
 
@@ -13,6 +14,7 @@
 
 [Access Tier]: https://github.com/AleixMT/home-server/wiki/Access-Tier
 [Dynamic DNS]: https://github.com/AleixMT/home-server/wiki/Dynamic-DNS
+[Static IP]: https://github.com/AleixMT/home-server/wiki/Static-IP
 
 
 [Infrastructure Tier]: https://github.com/AleixMT/home-server/wiki/Infrastructure-Tier
