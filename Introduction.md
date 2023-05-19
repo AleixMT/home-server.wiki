@@ -1,0 +1,3 @@
+In this guide it will be explained how to configure a server machine that hosts basic services and some applications for your local network. These services and applications can also be accessed securily from any part of the world. Also, the server machine could be remotely switched on and off, so energy consumption optimization is another of the features that you will obtain for you server machine by using this guide.
+
+Each part would be more or less independent, so you can implement only the parts that you are interested in, but notice that in some parts the infrastructure created in previous sections will be used, so be aware of that.
