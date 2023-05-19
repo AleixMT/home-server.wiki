@@ -1,16 +1,20 @@
-### Server side summary features in this tier
-- Filesystems automounted using `fstab` with a folder containing the mount point with the correct permissions to be accessed from the processes that will use that filesystem.
-- Static LAN IP for the machines in LAN
-- Dynamic DNS for the router
-- Wake on LAN + port forwarding of wake on LAN ports
-- Deactivate UI
-- passwordless SSH access, restricted to public key infrastructure validation + port forwarding of SSH ports
+## Feature summary in this tier 
 
-### Client side summary features in this tier
-1 public key for each device
-- Android: Termux + key generation +  wake on lan 
-- Windows: gitbash + key generation + wake on lan 
-- Linux: key generation + wake on lan 
+### Server-side features
+* Filesystems automounted using `fstab` with a folder containing the mount point with the correct permissions to be accessed from the processes that will use that filesystem.
+* Static LAN IP for all the machines in our LAN.
+* Dynamic DNS for the router, so we can route to our LAN from any part of the world. 
+* Wake on LAN + port forwarding of wake on LAN ports to remote switch on our server.
+* UI deactivation of the Linux OS.
+* Passwordless SSH access, restricted to public key infrastructure validation + port forwarding of SSH ports.
 
-In the end you'll have a remotely server that can be switched on or shutdown and that you can connect to to retrieve files using the terminal.
+### Client-side features
+* Android: 
+  - Termux app + passwordless SSH access to server 
+  - WoLon app + remote switch on for the server
+* Windows: 
+  - Git Bash app + passwordless SSH access to server 
+  - NirSoft Wake On Lan + remote switch on for the server
+
+In the end you'll have a remotely server that can be switched on or shutdown and that you can connect to to retrieve files using a terminal and SSH.
 
