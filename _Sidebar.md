@@ -6,6 +6,7 @@
   - [Dynamic DNS][Dynamic DNS]
   - [Static IP][Static IP]
   - [Port Forwarding][Port Forwarding]
+  - [Wake on LAN][Wake on LAN]
 * [Infrastructure Tier][Infrastructure Tier]
 * [Service Tier][Service Tier]
 
@@ -17,6 +18,7 @@
 [Dynamic DNS]: https://github.com/AleixMT/home-server/wiki/Dynamic-DNS
 [Static IP]: https://github.com/AleixMT/home-server/wiki/Static-IP
 [Port Forwarding]: https://github.com/AleixMT/home-server/wiki/Port-Forwarding
+[Wake on LAN]: https://github.com/AleixMT/home-server/wiki/Wake-on-LAN
 
 
 [Infrastructure Tier]: https://github.com/AleixMT/home-server/wiki/Infrastructure-Tier
