@@ -11,10 +11,13 @@
 * [Infrastructure Tier][Infrastructure Tier]
   - [VPN][VPN]
 * [Service Tier][Service Tier]
+* [Utile Procedures][Utile Procedures]
+  - [File Transmissions][File Transmissions]
 
 [Introduction]: https://github.com/AleixMT/home-server/wiki/Introduction
 [Goals]: https://github.com/AleixMT/home-server/wiki/Goals
 [Materials]: https://github.com/AleixMT/home-server/wiki/Materials
+
 
 [Access Tier]: https://github.com/AleixMT/home-server/wiki/Access-Tier
 [Dynamic DNS]: https://github.com/AleixMT/home-server/wiki/Dynamic-DNS
@@ -30,3 +33,6 @@
 
 [Service Tier]: https://github.com/AleixMT/home-server/wiki/Service-Tier
 
+
+[Utile Procedures]: https://github.com/AleixMT/home-server/wiki/Utile-Procedures
+[File Transmissions]: https://github.com/AleixMT/home-server/wiki/File-Transmissions
