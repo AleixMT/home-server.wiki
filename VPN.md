@@ -16,7 +16,6 @@ I am using many guides and different sources of knowledge in this part, mainly [
 wget https://git.io/vpn -O openvpn-install.sh
 sudo chmod +x openvpn-install.sh
 sudo bash openvpn-install.sh
-
 ```
 
 You need to run the script as root and have the TUN module enabled. I did not worry about this last thing and it went fine though.
@@ -46,110 +45,111 @@ Now the VPN server is installed and can be easily modified to add and remove aut
 
 You can see the added configuration in:
 
+```bash
 sudo systemctl status openvpn-iptables.service
 sudo more /etc/openvpn/server/server.conf
+```
 
-Remember to edit the configuration in /etc/openvpn/server/server.conf and change:
+Remember to edit the configuration in `/etc/openvpn/server/server.conf` and change:
 
+```
 Verb 3
+```
 
 to:
 
+```
 Verb 0
+```
 
 So we do not leave any information on the VPN server.  
 
-Also if we want to access other LAN machines when we are connected to the VPN as if we are in the same LAN we need to add to the server.conf file the following lines to add a route with the subnet of the remote network to /etc/openvpn/server.conf and restart openvpn:
+Also if we want to access other LAN machines when we are connected to the VPN as if we are in the same LAN we need to add to the `server.conf` file the following lines to add a route with the subnet of the remote network to `/etc/openvpn/server.conf` and restart openvpn:
 
+```
 # In /etc/openvpn/server/server.conf if server's LAN is 192.168.0.0/24 add
 push "route 192.168.0.0 255.255.255.0" 
+```
 
-Also, to allow clients of the VPN to access each other we need to add to /etc/openvpn/server.conf the following and restart the server. I did not do this though, but can be interesting for sharing files in a easy and safe way between two machines:
+Also, to allow clients of the VPN to access each other we need to add to `/etc/openvpn/server.conf` the following and restart the server. I did not do this though, but can be interesting for sharing files in a easy and safe way between two machines:
 
+```
 # In /etc/openvpn/server/server.conf add
 client-to-client
+```
 
-To control the server you can use:
+To control the service you can use:
+* To stop: `sudo systemctl stop openvpn-server@server.service`
+* To start: sudo systemctl start openvpn-server@server.service
+* To restart: `sudo systemctl restart openvpn-server@server.service`
+* To see status: `sudo systemctl status openvpn-server@server.service`
 
-# To stop
-sudo systemctl stop openvpn-server@server.service
-# To start
-sudo systemctl start openvpn-server@server.service
-# To restart
-sudo systemctl restart openvpn-server@server.service
-# To see status
-sudo systemctl status openvpn-server@server.service
-
-The VPN server will listen to port 3207 on the server. This connection has to be forwarded to the VPN server. In this case because we are using an external tool, we can not (easily) modify the ports so we will use the same internal LAN port to receive the incoming VPN requests. Also, it does not make sense having two ways of attacking a VPN depending on if you are or not inside the LAN, since you are using VPN to actually connect to a machine as if you are on the same LAN as it, because of that i then you will never attack the VPN from inside the LAN. Anyway, you may change the default ports for enhanced security. 
+The VPN server will listen to port Sensible#5 on the server. This connection has to be forwarded to the VPN server. In this case because we are using an external tool, we can not (easily) modify the ports so we will use the same internal LAN port to receive the incoming VPN requests. Also, it does not make sense having two ways of attacking a VPN depending on if you are or not inside the LAN, since you are using VPN to actually connect to a machine as if you are on the same LAN as it, because of that you will never attack the VPN from inside the LAN. 
 
 
-Service
-Public port
-LAN port
-VPN 
-3207 / UDP
-3207 / UDP
+| Service | WAN port | LAN port |
+| ------------- | ------------- | ------------- |
+| VPN | Sensible#5 / UDP | Sensible#5 / UDP |
 
 
-
-Origin machine
-VPN attackable in
-Outside of LAN (WAN)
-dst-server.ddns.net:3207
+| Origin machine | VPN attackable in |
+| ------------- | ------------- |
+| Outside of LAN (WAN) | Sensible#2:Sensible#5 |
 
 
 Also, because of our new way of connecting to our home LAN we could delete the port forwarding rule of SSH from our router in order to hide our SSH service from the outside world and only connect to it when using our VPN, since without this rule SSH would only be attackable if we are on the same LAN. We will keep things like this but also now notice that there is a new way of connecting to our SSH service from outside of our LAN, now with two layers of security, the SSL security that comes with SSH in the application layer and the TLS that comes with the VPN in the network layer:
 
+| Service | With VPN access |
+| ------------- | ------------- |
+| SSH | Sensible#2:Sensible#6 TCP |
 
-Service
-With VPN access
-SSH
-192.168.0.155:3297 TCP
-
-We found that openvpn can have trouble if we are using the default IP direction and network that come with the router 192.168.1.x or 192.168.0.x that is why we went into the router and in th configuration of the DHCP we changed our net to be 192.168.155.x, wo we will not run into any trouble when we connect from outside
+We found that openvpn can have trouble if we are using the default IP direction and network that come with the router 192.168.1.x or 192.168.0.x that is why we went into the router and in the configuration of the DHCP we changed our net to be 192.168.155.x, wo we will not run into any trouble when we connect from outside using the VPN.
 
 
-Client
-Linux
+## Client
+### Linux
 
-Copy the *.ovpn configuration file for each client that you add with the script from the $HOME folder of the client machine by using internet access or a simple USB stick. For example we can use SSH:
+Copy the `*.ovpn` configuration file for each client that you add with the script from the `$HOME` folder of the client machine by using internet access or a simple USB stick. For example we can use SSH:
 
+```bash
 scp root@dst-server.ddns.net: /etc/openvpn/client.ovpn
+```
 
-or copy it manually if we can transfer the file another way.
+Or copy it manually if we can transfer the file in [another way](https://github.com/AleixMT/home-server/wiki/File-Transmissions)
 
+```
 sudo cp client.ovpn /etc/openvpn/client.conf
-
-You can also do 
-
-python3 -m http.server
-
-In the folder where you have the certificates to export
-
-Then in the client machine go to 192.168.0.155:8000 in you browser an downad the ceential for this user
+```
 
 You also need to install openVPN on the client machine:
 
+```bash
 sudo apt install openvpn
+```
 
-To connect to the VPN using the generated .ovpn file for the client from the CLI:
+To connect to the VPN using the generated `.ovpn` file for the client from the CLI:
 
+```bash
 sudo openvpn --client --config /etc/openvpn/client.conf
+```
 
+Your Linux system will automatically connect when computer restarts using `/etc/init.d/openvpn` script:
 
-Your Linux system will automatically connect when computer restarts using /etc/init.d/openvpn script:
-
+```bash
 sudo /etc/init.d/openvpn start
+```
 
 For systemd based system, use the following command:
 
+```bash
 sudo systemctl start openvpn@client
+```
 
+### Test the OpenVPN connectivity on Linux desktop:
 
-Test the OpenVPN connectivity on Linux desktop:
+You have to be outside of your network or it will not work.
 
-Notice that you have to be outside of your network… or it is probable that it will not work 
-
+```bash
 #Ping to OpenVPN server gateway using the ping command
 ping 10.8.0.1 
 #Make sure routing setup using the ip command
@@ -157,16 +157,21 @@ ip route get 10.8.0.1
 #Make sure your public IP set to OpenVPN server
 ip route 
 dig TXT +short o-o.myaddr.l.google.com @ns1.google.com
+```
 
 Also you may encounter a problem that you can not resolve DNS. To solve it in Ubuntu you can follow [this askubuntu answer](https://askubuntu.com/questions/1032476/ubuntu-18-04-no-dns-resolution-when-connected-to-openvpn). 
 
-To follow it we just need to uncomment the line that contains
+To follow it we just need to uncomment the line that contains:
 
+```
 #net.ipv4.ip_forward
+```
 
-in  /etc/sysctl.conf and uncomment it by deleting the ‘#’.
+in `/etc/sysctl.conf` and uncomment it by deleting the ‘#’.
 
-Notice that this configuration is kind of a security risk for the client.
-Android
+Notice that this configuration is kind of a security risk for the client for unknown reasons to me.
+
+
+## Android
 Install the app OpenVPN Connect from [here](https://play.google.com/store/apps/details?id=net.openvpn.openvpn&hl=en). 
-Add a new user using the script and use the *.ovpn generated file to set up the configuration for the connection.
+Add a new user using the script and use the `*.ovpn` generated file to set up the configuration for the connection.
