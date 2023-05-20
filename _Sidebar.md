@@ -7,6 +7,7 @@
   - [Static IP][Static IP]
   - [Port Forwarding][Port Forwarding]
   - [Wake on LAN][Wake on LAN]
+  - [Secure Shell][Secure Shell]
 * [Infrastructure Tier][Infrastructure Tier]
 * [Service Tier][Service Tier]
 
@@ -19,6 +20,7 @@
 [Static IP]: https://github.com/AleixMT/home-server/wiki/Static-IP
 [Port Forwarding]: https://github.com/AleixMT/home-server/wiki/Port-Forwarding
 [Wake on LAN]: https://github.com/AleixMT/home-server/wiki/Wake-on-LAN
+[Secure Shell]: https://github.com/AleixMT/home-server/wiki/Secure-Shell
 
 
 [Infrastructure Tier]: https://github.com/AleixMT/home-server/wiki/Infrastructure-Tier
