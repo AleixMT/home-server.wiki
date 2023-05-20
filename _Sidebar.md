@@ -13,6 +13,7 @@
     - [VPN][VPN]
     - [Samba][Samba]
     - [Steam LAN cache][Steam LAN cache]
+    - [VNC][VNC]
   * [Service Tier][Service Tier]
 * [Utile Procedures][Utile Procedures]
   - [File Transmissions][File Transmissions]
@@ -38,6 +39,8 @@
 [VPN]: https://github.com/AleixMT/home-server/wiki/VPN
 [Samba]: https://github.com/AleixMT/home-server/wiki/Samba
 [Steam LAN Cache]: https://github.com/AleixMT/home-server/wiki/Steam-LAN-Cache
+[VNC]: https://github.com/AleixMT/home-server/wiki/VNC
+
 
 
 [Service Tier]: https://github.com/AleixMT/home-server/wiki/Service-Tier
