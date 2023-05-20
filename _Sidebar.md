@@ -11,6 +11,7 @@
     - [Secure Shell][Secure Shell]
   * [Infrastructure Tier][Infrastructure Tier]
     - [VPN][VPN]
+    - [Samba][Samba]
   * [Service Tier][Service Tier]
 * [Utile Procedures][Utile Procedures]
   - [File Transmissions][File Transmissions]
@@ -33,6 +34,7 @@
 
 [Infrastructure Tier]: https://github.com/AleixMT/home-server/wiki/Infrastructure-Tier
 [VPN]: https://github.com/AleixMT/home-server/wiki/VPN
+[Samba]: https://github.com/AleixMT/home-server/wiki/Samba
 
 
 [Service Tier]: https://github.com/AleixMT/home-server/wiki/Service-Tier
