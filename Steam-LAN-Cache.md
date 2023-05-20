@@ -128,3 +128,79 @@ After this our LAN cache is already up and running. We can see the logs by using
 sudo docker container ls  # Obtain the DOCKER_ID
 sudo docker exec -it DOCKER_ID tail -f /data/logs/access.log
 ```
+
+| Service | With VPN Access |
+| ------------- | ------------- |
+| DNS | 192.168.0.155:53 TCP/UDP  |
+| HTTP | 192.168.0.155:80 TCP |
+| HTTPS | 192.168.0.155:443 TCP |
+
+
+## Client
+
+Because we can not set our primary DNS to point to our LAN cache in our router, we need to manually set the DNS of all clients machines to point to our server. 
+
+### Windows
+
+In Windows 10 we can do this by going to Settings > Network & Internet > Change Adapter Settings. Then right-click a connection and select Properties > IPv4 > Properties. Finally,select Use the following DNS server address and set there the IP of our server.
+
+After that, open Steam and download a game. You should see in the server logs that there have been misses in the cache. After uninstalling the game and downloading it again you have to see that now the game is downloading much faster, and you should see hits on the logs of our docker container. 
+
+### Linux
+
+In Linux, if systemd-resolved was not actually shit; To configure a DNS server go to network → Configuration → Network → Click on the wheel of the interface you are using to connect to the Internet → IPv4 → Uncheck automatic and set localhost:53 as your primary DNS server, in order to use the DNS cache that we just configured 
+This will not work because NetworkManager automatically obtains DNS servers from DHCP retrieved configuration and overrides the ones in there.
+
+Probably that does not work because it interferes with `resolvconf` which is a DNS server that comes preinstalled with `systemd`.
+
+I tried a lot of different configurations in order to overwrite the default DNS servers in Ubuntu. `systemd-resolved` is quite buggy / inconsistent so finally my configuration involves deactivating it. 
+First thing that we do is make `/etc/resolv.conf` point by using a soft link to `/run/systemd/resolve/resolv.conf`. 
+
+```bash
+sudo rm -f /etc/resolv.conf
+sudo ln -s /etc/resolv.conf /run/systemd/resolve/resolv.conf
+```
+
+Then we deactivate the service: 
+
+```bash
+sudo systemctl stop systemd-resolved
+sudo systemctl disable systemd-resolved
+```
+
+After that we need to manually add our nameserver into `/run/systemd/resolve/resolv.conf`
+
+```bash
+sudo nano /run/systemd/resolve/resolv.conf
+```
+
+And add the line:
+
+```
+nameserver 127.0.0.1
+```
+
+So your PC uses its own DNS service provided by LAN-cache to solve hostnames.
+
+You can check that this is like this by typing a custom hostname that we previously added into our DNS cache. 
+
+```bash
+nslookup router.lan.net
+```
+
+You should see something like:
+
+![unnamed](https://github.com/AleixMT/home-server/assets/23342150/45cdf6ae-ec50-4987-9116-fc00e1e4882e)
+
+You can force the resolution to pass though the desired server by adding a second argument:
+
+```bash
+nslookup router.lan.net 127.0.0.1
+```
+
+Of course, when using other DNS services that do not know our hostnames, `nslookup` will fail like this:
+
+![unnamed (1)](https://github.com/AleixMT/home-server/assets/23342150/918f4e69-30cd-4e28-a993-606a2b3e54fb)
+
+In other Linux clients you have to do the equivalent, but instead of setting localhost IP as the place where our DNS server is, we have to write the local IP LAN address of the machine that has the DNS service (`192.168.155.155`).
+
