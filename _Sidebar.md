@@ -2,21 +2,25 @@
 * [Introduction][Introduction]
 * [Goals][Goals]
 * [Materials][Materials]
-* [Access Tier][Access tier]
-  - [Dynamic DNS][Dynamic DNS]
-  - [Static IP][Static IP]
-  - [Port Forwarding][Port Forwarding]
-  - [Wake on LAN][Wake on LAN]
-  - [Secure Shell][Secure Shell]
-* [Infrastructure Tier][Infrastructure Tier]
-  - [VPN][VPN]
-* [Service Tier][Service Tier]
-* [Utile Procedures][Utile Procedures]
-  - [File Transmissions][File Transmissions]
+* [Usage Tiers][Usage Tiers]
+  * [Access Tier][Access tier]
+    - [Dynamic DNS][Dynamic DNS]
+    - [Static IP][Static IP]
+    - [Port Forwarding][Port Forwarding]
+    - [Wake on LAN][Wake on LAN]
+    - [Secure Shell][Secure Shell]
+  * [Infrastructure Tier][Infrastructure Tier]
+    - [VPN][VPN]
+  * [Service Tier][Service Tier]
+  * [Utile Procedures][Utile Procedures]
+    - [File Transmissions][File Transmissions]
 
 [Introduction]: https://github.com/AleixMT/home-server/wiki/Introduction
 [Goals]: https://github.com/AleixMT/home-server/wiki/Goals
 [Materials]: https://github.com/AleixMT/home-server/wiki/Materials
+
+
+[Usage Tiers]: https://github.com/AleixMT/home-server/wiki/Usage-Tiers
 
 
 [Access Tier]: https://github.com/AleixMT/home-server/wiki/Access-Tier
