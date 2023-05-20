@@ -1,0 +1,1 @@
+Each tier is a set of functionalities and utilities related to each other. They are also dependent on previous tiers. 
