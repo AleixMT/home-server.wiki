@@ -49,8 +49,9 @@ You can configure one LAN and one WAN configuration, the first using the IP loca
 
 #### WoL in LAN configuration
 
-![Screenshot_20230520-142002_WolOn-1](https://github.com/AleixMT/home-server/assets/23342150/e3659e7e-4f90-4966-994f-5b5b760e4d58)
+![Screenshot_20230520-142002_WolOn-1 (1)](https://github.com/AleixMT/home-server/assets/23342150/65477c20-e3dd-41c8-8e5e-80cb6a3eee40)
 
 
 #### WoL in WAN configuration
 
+![Screenshot_20230520-142058_WolOn-2](https://github.com/AleixMT/home-server/assets/23342150/84ae23c6-debe-4536-80b4-c86bbf1d6d77)
