@@ -12,8 +12,8 @@
   * [Infrastructure Tier][Infrastructure Tier]
     - [VPN][VPN]
   * [Service Tier][Service Tier]
-  * [Utile Procedures][Utile Procedures]
-    - [File Transmissions][File Transmissions]
+* [Utile Procedures][Utile Procedures]
+  - [File Transmissions][File Transmissions]
 
 [Introduction]: https://github.com/AleixMT/home-server/wiki/Introduction
 [Goals]: https://github.com/AleixMT/home-server/wiki/Goals
