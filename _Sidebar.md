@@ -9,6 +9,7 @@
   - [Wake on LAN][Wake on LAN]
   - [Secure Shell][Secure Shell]
 * [Infrastructure Tier][Infrastructure Tier]
+  - [VPN][VPN]
 * [Service Tier][Service Tier]
 
 [Introduction]: https://github.com/AleixMT/home-server/wiki/Introduction
@@ -24,5 +25,8 @@
 
 
 [Infrastructure Tier]: https://github.com/AleixMT/home-server/wiki/Infrastructure-Tier
+[VPN]: https://github.com/AleixMT/home-server/wiki/VPN
+
+
 [Service Tier]: https://github.com/AleixMT/home-server/wiki/Service-Tier
 
