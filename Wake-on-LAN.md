@@ -46,3 +46,11 @@ outside LAN (WAN) | http://Sensible#2:Sensible#4
 To send WoL packets from our Android phone we can download the app [WolOn](https://play.google.com/store/apps/details?id=com.bitklog.wolon&hl=en&gl=US) from the Google Play Store and send the packages to the correct destination with the previously specified parameters. You can leave the parameter SecureOn empty.
 
 You can configure one LAN and one WAN configuration, the first using the IP local address with the corresponding ports for when you are at home (you can leave the VPN option off) and the second using the dynamic DNS hostname that we configured in previous steps and the WoL port that we opened before.
+
+#### WoL in LAN configuration
+
+![Screenshot_20230520-142002_WolOn-1](https://github.com/AleixMT/home-server/assets/23342150/e3659e7e-4f90-4966-994f-5b5b760e4d58)
+
+
+#### WoL in WAN configuration
+
