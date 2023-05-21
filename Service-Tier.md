@@ -3,8 +3,8 @@
 ### Server-side features
 * Arr ecosystem
   * Transmission
-  * Jackett
   * Sonarr
+  * Jackett
   * Radarr
   * Lidarr
   * Jellyfin
