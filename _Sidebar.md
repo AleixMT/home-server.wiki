@@ -1,4 +1,4 @@
-# TOC
+# Table of Contents
 * [Introduction][Introduction]
 * [Goals][Goals]
 * [Materials][Materials]
