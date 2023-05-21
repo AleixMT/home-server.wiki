@@ -20,9 +20,13 @@
     - [Jackett][Jackett]
     - [Radarr][Radarr]
     - [Lidarr][Lidarr]
-    - [Jellyfin][Jellyfin]
+    - [Bazarr][Bazarr]
     - [Syncthing][Syncthing]
     - [Jupyter Notebook][Jupyter Notebook]
+  * [User Tier][User Tier]
+    - [Nginx][Nginx]
+    - [Homer][Homer]
+    - [Jellyfin][Jellyfin]
 * [Utile Procedures][Utile Procedures]
   - [File Transmissions][File Transmissions]
   - [Docker][Docker]
@@ -57,9 +61,15 @@
 [Jackett]: https://github.com/AleixMT/home-server/wiki/Jackett
 [Radarr]: https://github.com/AleixMT/home-server/wiki/Radarr
 [Lidarr]: https://github.com/AleixMT/home-server/wiki/Lidarr
-[Jellyfin]: https://github.com/AleixMT/home-server/wiki/Jellyfin
+[Bazarr]: https://github.com/AleixMT/home-server/wiki/Bazarr
 [Syncthing]: https://github.com/AleixMT/home-server/wiki/Syncthing
 [Jupyter Notebook]: https://github.com/AleixMT/home-server/wiki/Jupyter-Notebook
+
+
+[User Tier]: https://github.com/AleixMT/home-server/wiki/User-Tier
+[Nginx]: https://github.com/AleixMT/home-server/wiki/Nginx
+[Homer]: https://github.com/AleixMT/home-server/wiki/Homer
+[Jellyfin]: https://github.com/AleixMT/home-server/wiki/Jellyfin
 
 
 [Utile Procedures]: https://github.com/AleixMT/home-server/wiki/Utile-Procedures
