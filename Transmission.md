@@ -2,7 +2,7 @@ We need to install a torrent client so Radarr can add its own torrents to downlo
 
 In the case of the transmission client it is listening by default to port 9091 and we will not set a passworded access. 
 
-I am going to use[this Ubuntu Help tutorial](https://help.ubuntu.com/community/TransmissionHowTo) to configure Transmission as a service, so we can easily start it and it is available since system boot. 
+I am going to use [this Ubuntu Help tutorial](https://help.ubuntu.com/community/TransmissionHowTo) to configure Transmission as a service, so we can easily start it and it is available since system boot. 
 
 Transmission usually comes by default in Ubuntu but we can install it by typing in a terminal:
 ```bash
