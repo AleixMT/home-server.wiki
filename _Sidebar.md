@@ -52,6 +52,14 @@
 
 
 [Service Tier]: https://github.com/AleixMT/home-server/wiki/Service-Tier
+[Transmission]: https://github.com/AleixMT/home-server/wiki/Transmission
+[Sonarr]: https://github.com/AleixMT/home-server/wiki/Sonarr
+[Jackett]: https://github.com/AleixMT/home-server/wiki/Jackett
+[Radarr]: https://github.com/AleixMT/home-server/wiki/Radarr
+[Lidarr]: https://github.com/AleixMT/home-server/wiki/Lidarr
+[Jellyfin]: https://github.com/AleixMT/home-server/wiki/Jellyfin
+[Syncthing]: https://github.com/AleixMT/home-server/wiki/Syncthing
+[Jupyter Notebook]: https://github.com/AleixMT/home-server/wiki/Jupyter-Notebook
 
 
 [Utile Procedures]: https://github.com/AleixMT/home-server/wiki/Utile-Procedures
