@@ -5,6 +5,7 @@ We want to have DNS for two reasons:
 We have many options to add our custom DNS records. From easier to implement and more useful to more difficult to implement and less useful:
 - Add our custom DNS records in the router if your router accepts this option. Only a few routers have this option. This is the easier and most useful solution since you do not need extra hardware and also all clients that connect to your network will have your custom DNS records without additional coniguration.
 - Build your own DNS server in your network and make the DHCP of the router set the DNS server of the connecting clients to the IP address of your custom DNS server. You can build your DNS server in the server or you can use another machine for this sole purpose, such as a raspberry pi. Of course this option assumes that you can modify this condiguration from the DHCP of your router. This may not be available on all routers and particularly some routers have this configuration, but it is behind an admin password that clients usually do not have access to. 
+- Build your own DNS server in your network and make all the clients manually point to your DNS server. This means that configuration is transparent. You may use this if you can not access the DHCP option in your router.
 - If you do not have access to this option in your router or you do not want to implement your DNS server, you can simply add records to the `/etc/hosts` file. This file is used locally to solve DNS queries and takes precedence before any other way to resolve the query. The problem with this configuration are two:
   * **Configuration is not transparent**: Each client must edit its `/etc/hosts` file when connecting to our network to access the custom DNS records.
   * **Not portable**: Not all clients can easily access this file such as Android users or embedded devices.
@@ -46,7 +47,12 @@ no-negcache
 neg-ttl=3600
 resolv-file=/etc/resolv.dnsmasq
 no-poll
+
+host-record=router.lan,192.168.155.1
+host-record=server.lan,192.168.155.155
 ```
+
+Notice that we also added some DNS custom records at the bottom.
 
 Edit the file `/etc/resolv.dnsmasq` and add:
 ```
@@ -97,3 +103,15 @@ killall dnsmasq  # To kill instances of dnsmasq
 sudo netstat -tulpn  # To see which ports are being listened
 ```
 
+## Clients
+
+### Windows
+Go to the properties of your network. Then go to "edit configuration of the adapter". There select IPv4 and click on properties button.
+
+On the bottom of the Window you may find a bullet that lets you configure the primary and secondary DNS servers.
+
+### Linux
+Go to `/etc/resolv.conf` and write `nameserver 192.168.155.155` to use our server as DNS server.
+
+### Android
+In the advanced properties of the network you may have the option to select manually your DNS servers.
