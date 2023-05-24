@@ -24,6 +24,7 @@
     - [Syncthing][Syncthing]
     - [Jupyter Notebook][Jupyter Notebook]
   * [User Tier][User Tier]
+    - [DNS][DNS]
     - [Nginx][Nginx]
     - [Homer][Homer]
     - [Jellyfin][Jellyfin]
@@ -67,6 +68,7 @@
 
 
 [User Tier]: https://github.com/AleixMT/home-server/wiki/User-Tier
+[DNS]: https://github.com/AleixMT/home-server/wiki/DNS
 [Nginx]: https://github.com/AleixMT/home-server/wiki/Nginx
 [Homer]: https://github.com/AleixMT/home-server/wiki/Homer
 [Jellyfin]: https://github.com/AleixMT/home-server/wiki/Jellyfin
