@@ -1,0 +1,75 @@
+We want to have DNS for two reasons:
+- Access our services easily, avoiding the usage of the IP addresses
+- Needed to build a reverse proxy with nginx in the next steps
+
+We have many options to add our custom DNS records. From easier to implement and more useful to more difficult to implement and less useful:
+- Add our custom DNS records in the router if your router accepts this option. Only a few routers have this option. This is the easier and most useful solution since you do not need extra hardware and also all clients that connect to your network will have your custom DNS records without additional coniguration.
+- Build your own DNS server in your network and make the DHCP of the router set the DNS server of the connecting clients to the IP address of your custom DNS server. You can build your DNS server in the server or you can use another machine for this sole purpose, such as a raspberry pi. Of course this option assumes that you can modify this condiguration from the DHCP of your router. This may not be available on all routers and particularly some routers have this configuration, but it is behind an admin password that clients usually do not have access to. 
+- If you do not have access to this option in your router or you do not want to implement your DNS server, you can simply add records to the `/etc/hosts` file. This file is used locally to solve DNS queries and takes precedence before any other way to resolve the query. The problem with this configuration are two:
+  * **Configuration is not transparent**: Each client must edit its `/etc/hosts` file when connecting to our network to access the custom DNS records.
+  * **Not portable**: Not all clients can easily access this file such as Android users or embedded devices.
+
+We will explain the second option. We will build our own DNS service in our server. We had access to the option of the DHCP to set the DNS server thanks to obtaining the admin password of our router. 
+
+We will install DNSmasq on our Fedora. We will use [this](https://www.techrepublic.com/article/how-to-configure-dnsmasq-on-fedora-desktop-and-server/) tutorial.
+
+We start by installing DNSmasq:
+```bash
+sudo dnf install dnsmasq
+```
+
+Then, We configure DNSmasq by creating an unprivileged user:
+```bash
+sudo groupadd -r dnsmasq
+sudo useradd -r -g dnsmasq dnsmasq
+```
+
+Then we create the DNSmasq configuration:
+```bash
+sudo rm -f /etc/dnsmasq.conf
+sudo nano /etc/dnsmasq.conf
+```
+Add this to the file:
+```
+listen-address=127.0.0.1
+port=53
+bind-interfaces
+user=dnsmasq
+group=dnsmasq
+pid-file=/var/run/dnsmasq.pid
+domain-needed
+bogus-priv
+no-hosts
+dns-forward-max=150
+cache-size=1000
+no-negcache
+neg-ttl=3600
+resolv-file=/etc/resolv.dnsmasq
+no-poll
+```
+
+Edit the file `/etc/resolv.dnsmasq` and add:
+```
+nameserver 8.8.4.4
+ânameserver 8.8.8.8
+```
+Save and close that file.
+
+Finally, in the `/etc/resolv.conf` file, make sure the only line is:
+```
+nameserver 127.0.0.1
+```
+
+You can test the configuration with:
+```bash
+sudo dnsmasq --test
+```
+
+You should see no errors. That being the case, start up dnsmasq with the command:
+```bash
+sudo systemctl start dnsmasq
+```
+Finally, we’ll enable dnsmasq at boot with the command:
+```bash
+sudo systemctl enable dnsmasq
+```
