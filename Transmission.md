@@ -2,6 +2,9 @@ We need to install a torrent client so Radarr can add its own torrents to downlo
 
 In the case of the transmission client it is listening by default to port 9091 and we will not set a passworded access. 
 
+
+## Transmission installed as service
+
 I am going to use [this Ubuntu Help tutorial](https://help.ubuntu.com/community/TransmissionHowTo) to configure Transmission as a service, so we can easily start it and it is available since system boot. 
 
 Transmission usually comes by default in Ubuntu but we can install it by typing in a terminal:
@@ -59,3 +62,43 @@ in `/etc/transmission-daemon/settings.json` to avoid using it.
 
 ## Usage
 To use Sonarr when it is already configured you need to access it using a web browser. Add TV shows that you are interested in so Sonarr adds a new torrent to download when new chapters are published, for example.
+
+## Transmission installed as docker container
+```bash
+sudo docker pull lscr.io/linuxserver/transmission:latest
+```
+
+Docker compose:
+```docker-compose
+---
+version: "2.1"
+services:
+  transmission:
+    image: lscr.io/linuxserver/transmission:latest
+    container_name: transmission
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+      - TRANSMISSION_WEB_HOME= #optional
+      - USER= #optional
+      - PASS= #optional
+      - WHITELIST= #optional
+      - PEERPORT= #optional
+      - HOST_WHITELIST= #optional
+    volumes:
+      - /path/to/data:/config
+      - /path/to/downloads:/downloads
+      - /path/to/watch/folder:/watch
+    ports:
+      - 9091:9091
+      - 51413:51413
+      - 51413:51413/udp
+    restart: unless-stopped
+```
+
+### Debug commands
+* Shell access whilst the container is running: `docker exec -it transmission /bin/bash`
+* To monitor the logs of the container in realtime: `docker logs -f transmission
+* Container version number `docker inspect -f '{{ index .Config.Labels "build_version" }}'`
+* transmission image version number `docker inspect -f '{{ index .Config.Labels "build_version" }}' lscr.io/linuxserver/transmission:latest`
