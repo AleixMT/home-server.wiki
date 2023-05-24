@@ -69,6 +69,21 @@ You should see no errors. That being the case, start up dnsmasq with the command
 ```bash
 sudo systemctl start dnsmasq
 ```
+
+Probably you will see an error because of address already in use. This is because Linux systems usually have their own DNS service. I used [this answer](https://askubuntu.com/questions/191226/dnsmasq-failed-to-create-listening-socket-for-port-53-address-already-in-use). Usually this is systemd-resolved. You can stop it by typing:
+```bash
+sudo systemctl stop systemd-resolved
+sudo systemctl disable systemd-resolved
+sudo systemctl mask systemd-resolved
+```
+
+To undo what you did:
+```bash
+sudo systemctl unmask systemd-resolved
+sudo systemctl enable systemd-resolved
+sudo systemctl start systemd-resolved
+```
+
 Finally, we’ll enable dnsmasq at boot with the command:
 ```bash
 sudo systemctl enable dnsmasq
