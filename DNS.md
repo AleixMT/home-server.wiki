@@ -75,6 +75,7 @@ Probably you will see an error because of address already in use. This is becaus
 sudo systemctl stop systemd-resolved
 sudo systemctl disable systemd-resolved
 sudo systemctl mask systemd-resolved
+sudo update-rc.d systemd-resolved disable  # This does not work
 ```
 
 To undo what you did:
@@ -82,9 +83,17 @@ To undo what you did:
 sudo systemctl unmask systemd-resolved
 sudo systemctl enable systemd-resolved
 sudo systemctl start systemd-resolved
+sudo update-rc.d systemd-resolved defaults  # This does not work
 ```
 
 Finally, we’ll enable dnsmasq at boot with the command:
 ```bash
 sudo systemctl enable dnsmasq
 ```
+
+If you still have problems you can use:
+```bash
+killall dnsmasq  # To kill instances of dnsmasq
+sudo netstat -tulpn  # To see which ports are being listened
+```
+
