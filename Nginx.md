@@ -6,6 +6,7 @@ In our case we do not want to allow direct access from the Internet to our web s
 
 This means that instead of accessing `http://localhost:9117/` to access Jackett we may use `jackett.lan.net`.
 
+## Installing nginx as a service
 ### Mapping rules
 
 To implement a Reverse web proxy we will use the web server nginx:
@@ -126,6 +127,10 @@ sudo nano /root/custom.db
 ```
 
 You can see an example of the content of this file in the LAN cache section. 
+
+## Installing nginx as a docker container
+
+
 
 ## Client 
 Check from other machines that your hostnames resolve to the IP of the server. Then, with niginx now active the hostnames have to resolve directly to the IP and port of the service you chose in nginx, so you can type in a web browser transmission.lan.net and you should see the transmission web interface, even from other machines.
