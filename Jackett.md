@@ -55,3 +55,7 @@ services:
       - 8989:8989
     restart: unless-stopped
 ```
+
+Add all the indexes possible in the web UI. 
+
+We should add FlareResolver to access all the possible tracker indexes. We can use a docker-compose.yml for this purpose
