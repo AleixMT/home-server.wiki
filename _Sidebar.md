@@ -16,6 +16,7 @@
     - [VNC][VNC]
   * [Service Tier][Service Tier]
     - [Transmission][Transmission]
+    - [qbittorrent][qbittorrent]
     - [Sonarr][Sonarr]
     - [Jackett][Jackett]
     - [Radarr][Radarr]
@@ -59,6 +60,7 @@
 
 [Service Tier]: https://github.com/AleixMT/home-server/wiki/Service-Tier
 [Transmission]: https://github.com/AleixMT/home-server/wiki/Transmission
+[qbittorrent]: https://github.com/AleixMT/home-server/wiki/qbittorrent
 [Sonarr]: https://github.com/AleixMT/home-server/wiki/Sonarr
 [Jackett]: https://github.com/AleixMT/home-server/wiki/Jackett
 [Radarr]: https://github.com/AleixMT/home-server/wiki/Radarr
