@@ -86,6 +86,11 @@ sudo systemctl start nginx
 sudo nano /etc/nginx/sites-available/default
 ```
 
+To make nginx start on boot:
+```bash
+sudo systemctl enable nginx
+```
+
 ### Steam Cache behind reverse web proxy
 
 If you followed previously the instructions in the Steam cache section, you will notice that the service will fail due to a binding problem because port 80 is already binded by another application, which is the Steam cache. We thought that we could change the default ports 80 and 430 of the lancache, but it seems that lancache [has to use these ports](https://www.reddit.com/r/lanparty/comments/gcd6wm/lancache_docker_on_the_same_computer_as_nginx/). Then we have a problem because on the same machine there are actually two services that need to use these default ports: nginx and the Steam LAN cache. 
