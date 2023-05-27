@@ -12,3 +12,24 @@ We will change the guid to `sambashare`. We can keep the port 7878 and the user 
 ```bash
 sudo bash RadarrInstall.sh
 ```
+
+## Use a docker container
+```docker
+---
+version: "2.1"
+services:
+  radarr:
+    image: lscr.io/linuxserver/radarr:latest
+    container_name: radarr
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+    volumes:
+      - /path/to/data:/config
+      - /path/to/movies:/movies #optional
+      - /path/to/downloadclient-downloads:/downloads #optional
+    ports:
+      - 7878:7878
+    restart: unless-stopped
+```
