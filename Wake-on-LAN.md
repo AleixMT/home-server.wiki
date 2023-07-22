@@ -55,3 +55,12 @@ You can configure one LAN and one WAN configuration, the first using the IP loca
 #### WoL in WAN configuration
 
 ![Screenshot_20230520-142058_WolOn-2](https://github.com/AleixMT/home-server/assets/23342150/84ae23c6-debe-4536-80b4-c86bbf1d6d77)
+
+
+### WOL in a router that does not allow WOL packages from the public interface into the LAN
+
+Get a machine that does not consume much energy, since this machine will be on and actually this destroys the purpose of wol, but at least we do not need our server always on.
+
+I got a raspberry Pi. You can do it on android but you will need root. 
+
+So basically I got another hole in my router to route incoming connnection into port 2022 of my router into the 22 of the raspberry pi. Like this I can route from outside. Configure a safe ssh server. Configure an ``awake`` command so you do not need to type anything
